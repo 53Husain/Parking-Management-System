@@ -20,7 +20,8 @@ public class Main {
             System.out.println("2. Vehicle Exit");
             System.out.println("3. View Parked Vehicles");
             System.out.println("4. Search Vehicle");
-            System.out.println("5. Exit");
+            System.out.println("5. Daily Revenue Report");
+            System.out.println("6. Exit");
 
             System.out.print("Enter choice: ");
 
@@ -41,11 +42,14 @@ public class Main {
                     service.searchVehicle(sc);
                     break;
                 case 5:
+                    service.dailyRevenueReport();
+                     break;
+                case 6:
                     System.out.println("Thank you!");
                     break;
                 default:
                     System.out.println("Invalid choice");
             }
-        } while (choice != 5);
+        } while (choice != 6);
     }
 }

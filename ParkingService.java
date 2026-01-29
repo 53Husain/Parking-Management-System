@@ -107,6 +107,39 @@ public void searchVehicle(Scanner sc) {
         System.out.println("💰 Total Fee: ₹" + fee);
     }
 
+    // ================= DAILY REVENUE REPORT =================
+public void dailyRevenueReport() {
+    int totalAmount = 0;
+    int totalVehicles = 0;
+
+    try (java.io.BufferedReader br =
+                 new java.io.BufferedReader(new java.io.FileReader("bills.txt"))) {
+
+        String line;
+        while ((line = br.readLine()) != null) {
+            // Example line: MH12AB1234,Car,2hrs,₹100
+            String[] data = line.split(",");
+
+            if (data.length >= 4) {
+                String amountStr = data[3].replace("₹", "").trim();
+                int amount = Integer.parseInt(amountStr);
+
+                totalAmount += amount;
+                totalVehicles++;
+            }
+        }
+
+    } catch (Exception e) {
+        System.out.println("❌ Error reading bills file.");
+        return;
+    }
+
+    System.out.println("\n===== 💰 DAILY REVENUE REPORT =====");
+    System.out.println("🚗 Total Vehicles Exited: " + totalVehicles);
+    System.out.println("💵 Total Collection: ₹" + totalAmount);
+}
+
+
     // ================= VIEW PARKED VEHICLES =================
     public void viewVehicles() {
         System.out.println("\n--- 🚗 Parked Vehicles ---");
